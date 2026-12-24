@@ -349,10 +349,10 @@ mod tests {
         ];
         let merged = merge(catalog.clone(), &found);
         let ids: Vec<&str> = merged.apps.iter().map(|a| a.id.as_str()).collect();
-        assert_eq!(ids, ["robz-play", "robz-vision", "robz-dpi", "robz-new"]);
+        assert_eq!(ids, ["robz-play", "robz-vision", "robz-dpi", "robz-notes", "robz-new"]);
         assert!(!merged.app("robz-dpi").unwrap().discovered);
         assert!(merged.app("robz-new").unwrap().discovered);
         // Yeniden birleştirmek eskileri çoğaltmaz.
-        assert_eq!(merge(merged, &found).apps.len(), 4);
+        assert_eq!(merge(merged, &found).apps.len(), 5);
     }
 }

@@ -532,7 +532,7 @@ mod tests {
     fn bundled_catalog_is_valid() {
         let catalog = parse_str(BUNDLED).expect("geçerli katalog");
         let ids: Vec<&str> = catalog.apps.iter().map(|a| a.id.as_str()).collect();
-        assert_eq!(ids, ["robz-play", "robz-vision", "robz-dpi"]);
+        assert_eq!(ids, ["robz-play", "robz-vision", "robz-dpi", "robz-notes"]);
         // Doğrulamadan geçemeyen kayıt sessizce düşer; dosyadaki her uygulama kabul edilmiş olmalı.
         let raw: Value = serde_json::from_str(BUNDLED).unwrap();
         assert_eq!(raw["apps"].as_array().unwrap().len(), catalog.apps.len(), "katalogda reddedilen bir uygulama var");
@@ -551,6 +551,16 @@ mod tests {
         assert!(linux.deb_re.as_ref().unwrap().is_match("RobzDPI-Linux-amd64.deb"));
         assert!(!linux.deb_re.as_ref().unwrap().is_match("RobzDPI-Linux-arm64.deb"));
         assert!(linux.rpm_re.as_ref().unwrap().is_match("RobzDPI-0.2.0-x86_64.rpm"));
+        // Robz Notes: Tauri exe'yi ürün adıyla değil paket adıyla (robz-notes.exe) kurar.
+        let notes = catalog.app("robz-notes").unwrap();
+        let notes_win = notes.windows.as_ref().unwrap();
+        assert!(notes_win.asset_re.is_match("RobzNotes-Setup.exe"));
+        assert!(!notes_win.asset_re.is_match("RobzNotes-Setup.exe.sig"));
+        assert_eq!(notes_win.exe, "robz-notes.exe");
+        let notes_linux = notes.linux.as_ref().unwrap();
+        assert!(notes_linux.deb_re.as_ref().unwrap().is_match("RobzNotes-Linux-amd64.deb"));
+        assert!(notes_linux.rpm_re.as_ref().unwrap().is_match("RobzNotes-Linux-x86_64.rpm"));
+        assert!(notes_linux.appimage_re.as_ref().unwrap().is_match("RobzNotes-Linux-amd64.AppImage"));
         // Linux bölümü yazılmayan uygulamaya varsayılanlar eklenir (Linux sürümü çıkarsa kendiliğinden kurulur).
         let play_linux = catalog.app("robz-play").unwrap().linux.as_ref().unwrap();
         assert_eq!(play_linux.package.as_deref(), Some("robz-play"));

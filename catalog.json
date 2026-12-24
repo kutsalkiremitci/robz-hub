@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 6,
+  "revision": 7,
   "hub": {
     "repo": "kutsalkiremitci/robz-hub",
     "asset": "^RobzHub-Setup(-[0-9.]+)?\\.exe$",
@@ -333,6 +333,137 @@
         "rpm": "^RobzDPI-(Linux|[0-9.]+)-x86_64\\.rpm$",
         "package": "robz-dpi",
         "exe": "robz-dpi"
+      }
+    },
+    {
+      "id": "robz-notes",
+      "name": "Robz Notes",
+      "repo": "kutsalkiremitci/robz-notes",
+      "license": "MIT",
+      "role": {
+        "tr": "Not defteri",
+        "en": "Notepad"
+      },
+      "tagline": {
+        "tr": "Yayında görünmeyen yerel not defteri: sen görürsün, izleyenler görmez.",
+        "en": "A local notepad your stream can't see: you see it, your viewers don't."
+      },
+      "description": {
+        "tr": "Discord'da ekran paylaşırken ya da OBS ile yayındayken notlarını aç: Windows'ta pencere yayında ve ekran görüntülerinde görünmez. Şifreler, yapılacaklar ve fikirler bilgisayarında durur. Rust ile yazıldı, küçük ve hızlıdır.",
+        "en": "Open your notes while sharing your screen on Discord or streaming with OBS: on Windows the window doesn't appear in the stream or in screenshots. Passwords, to-dos and ideas stay on your computer. Written in Rust, small and fast."
+      },
+      "highlights": [
+        {
+          "title": {
+            "tr": "Yayında görünmez",
+            "en": "Hidden on stream"
+          },
+          "text": {
+            "tr": "Tüm uygulamayı ya da yalnız seçtiğin sayfaları gizle. Sol üstteki kapak o anki gerçek durumu gösterir.",
+            "en": "Hide the whole app or only the pages you choose. The shutter at the top left shows the real state."
+          }
+        },
+        {
+          "title": {
+            "tr": "Örtülü şifreler",
+            "en": "Covered passwords"
+          },
+          "text": {
+            "tr": "Şifreyi seçip ört: ekranda okunmaz, tıklayınca kopyalanır.",
+            "en": "Select a password and cover it: it can't be read on screen, and a click copies it."
+          }
+        },
+        {
+          "title": {
+            "tr": "Oyundan çıkmadan çağır",
+            "en": "Call it up in a game"
+          },
+          "text": {
+            "tr": "Ctrl+Shift+Boşluk pencereyi getirir, aynı tuşlar kaldırır. Kısayol ayarlardan değişir.",
+            "en": "Ctrl+Shift+Space shows the window and the same keys put it away. You can change the shortcut in settings."
+          }
+        },
+        {
+          "title": {
+            "tr": "Düzenli sayfalar",
+            "en": "Organised pages"
+          },
+          "text": {
+            "tr": "Alt sayfalar, kategori, renk, yıldız, sabitleme ve arama. Sayfalar dosya olarak paylaşılır.",
+            "en": "Subpages, categories, colours, stars, pins and search. Pages can be shared as files."
+          }
+        }
+      ],
+      "requirements": [
+        {
+          "tr": "Windows 10 ya da 11, 64 bit; pencerenin yayında hiç görünmemesi için Windows 10 2004 ve sonrası",
+          "en": "Windows 10 or 11, 64-bit; Windows 10 2004 or later for the window to be fully absent from streams"
+        },
+        {
+          "tr": "Ya da 64 bit Linux; yayında gizleme Linux'ta çalışmaz",
+          "en": "Or 64-bit Linux; hiding from streams doesn't work on Linux"
+        }
+      ],
+      "notice": {
+        "tr": "Notlar şifrelenmeden saklanır; bilgisayarına erişebilen biri okuyabilir. Yayına çıkmadan önce gizlemeyi Win+Shift+S ile bir kez dene.",
+        "en": "Notes are stored unencrypted; someone with access to your computer can read them. Test hiding once with Win+Shift+S before you go live."
+      },
+      "icon": "https://raw.githubusercontent.com/kutsalkiremitci/robz-notes/main/src-tauri/icons/128x128@2x.png",
+      "cover": "https://raw.githubusercontent.com/kutsalkiremitci/robz-notes/main/docs/og-tr.png",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/kutsalkiremitci/robz-notes/main/docs/screenshots/tr/01-gizli-sayfa.png",
+          "caption": {
+            "tr": "Örtülü şifreler: ekranda okunmaz, tıklayınca kopyalanır.",
+            "en": "Covered passwords: unreadable on screen, copied with a click."
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kutsalkiremitci/robz-notes/main/docs/screenshots/tr/02-yayin-plani.png",
+          "caption": {
+            "tr": "Alt sayfalar, yapılacaklar ve renkli yazı.",
+            "en": "Subpages, to-dos and coloured text."
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kutsalkiremitci/robz-notes/main/docs/screenshots/tr/03-hizli-gecis.png",
+          "caption": {
+            "tr": "Hızlı geçiş: Ctrl+P'ye bas, sayfanın adını yaz.",
+            "en": "Quick switch: press Ctrl+P and type the page name."
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kutsalkiremitci/robz-notes/main/docs/screenshots/tr/04-ayarlar.png",
+          "caption": {
+            "tr": "Ayarlar: tüm uygulamayı ya da seçtiğin sayfaları gizle.",
+            "en": "Settings: hide the whole app or the pages you choose."
+          }
+        }
+      ],
+      "links": {
+        "website": "https://kutsalkiremitci.github.io/robz-notes/",
+        "guide": "https://github.com/kutsalkiremitci/robz-notes/blob/main/README.tr.md#kullanım"
+      },
+      "releaseNotes": {
+        "from": null,
+        "languages": [
+          "tr",
+          "en"
+        ]
+      },
+      "windows": {
+        "installer": "nsis",
+        "asset": "^RobzNotes-Setup(-[0-9.]+)?\\.exe$",
+        "uninstallKey": "Robz Notes",
+        "defaultDir": "%LOCALAPPDATA%\\Robz Notes",
+        "exe": "robz-notes.exe"
+      },
+      "linux": {
+        "deb": "^RobzNotes-(Linux|[0-9.]+)-amd64\\.deb$",
+        "rpm": "^RobzNotes-(Linux|[0-9.]+)-x86_64\\.rpm$",
+        "appimage": "^RobzNotes-(Linux|[0-9.]+)-amd64\\.AppImage$",
+        "package": "robz-notes",
+        "exe": "robz-notes"
       }
     }
   ]
