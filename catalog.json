@@ -375,6 +375,16 @@
         },
         {
           "title": {
+            "tr": "Şifreli kayıt, kilitli sayfalar",
+            "en": "Encrypted storage, locked pages"
+          },
+          "text": {
+            "tr": "Notların diskte şifreli durur. Seçtiğin sayfaları ayrıca parolayla kilitle; parolanı unutursan kurtarma koduyla açarsın.",
+            "en": "Your notes are encrypted on disk. Lock the pages you choose with a password too; if you forget it, a recovery code opens them."
+          }
+        },
+        {
+          "title": {
             "tr": "Oyundan çıkmadan çağır",
             "en": "Call it up in a game"
           },
@@ -405,8 +415,8 @@
         }
       ],
       "notice": {
-        "tr": "Notlar şifrelenmeden saklanır; bilgisayarına erişebilen biri okuyabilir. Yayına çıkmadan önce gizlemeyi Win+Shift+S ile bir kez dene.",
-        "en": "Notes are stored unencrypted; someone with access to your computer can read them. Test hiding once with Win+Shift+S before you go live."
+        "tr": "Yayına çıkmadan önce gizlemeyi Win+Shift+S ile bir kez dene: pencere ekran alıntısında yoksa yayında da görünmez.",
+        "en": "Test hiding once with Win+Shift+S before you go live: if the window isn't in the snip, it isn't on stream either."
       },
       "icon": "https://raw.githubusercontent.com/kutsalkiremitci/robz-notes/main/src-tauri/icons/128x128@2x.png",
       "cover": "https://raw.githubusercontent.com/kutsalkiremitci/robz-notes/main/docs/og-tr.png",
@@ -437,6 +447,13 @@
           "caption": {
             "tr": "Ayarlar: tüm uygulamayı ya da seçtiğin sayfaları gizle.",
             "en": "Settings: hide the whole app or the pages you choose."
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kutsalkiremitci/robz-notes/main/docs/screenshots/tr/09-kilitli-sayfa.png",
+          "caption": {
+            "tr": "Kilitli sayfa: başlığı listede kalır, içeriği parolayla açılır.",
+            "en": "Locked page: the title stays in the list, the content opens with a password."
           }
         }
       ],
